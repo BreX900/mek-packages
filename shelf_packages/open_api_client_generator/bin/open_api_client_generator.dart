@@ -63,7 +63,7 @@ void main(List<String> arguments) async {
 
   final args = argParser.parse(arguments);
 
-  if (args['help']) {
+  if (args.flag('help')) {
     // ignore: avoid_print
     print(argParser.usage);
     return;
@@ -76,9 +76,9 @@ void main(List<String> arguments) async {
 
   final options = Options(
     input: input.contains('://') ? Uri.parse(input) : Uri.file(input),
-    apiClassName: args['api-class-name'],
-    dataClassesPostfix: args['data-classes-postfix'],
-    outputFolder: args['output-folder'],
+    apiClassName: args.option('api-class-name')!,
+    dataClassesPostfix: args.option('data-classes-postfix'),
+    outputFolder: args.option('output-folder')!,
     shouldReturns: (statusCode, response) =>
         statusCode >= minValidStatusCode && statusCode <= maxValidStatusCode,
   );
@@ -120,9 +120,9 @@ SerializationCodec _resolveDataCodec(ArgResults args) {
     case 'json_serializable':
       return JsonSerializableSerializationCodec(
         collectionCodec: collection,
-        implicitCreate: args['d-js-implicit-create'],
-        classFieldRename: FieldRename.fromName(args['d-js-class-field-rename']),
-        enumFieldRename: FieldRename.fromName(args['d-js-enum-field-rename']),
+        implicitCreate: args.flag('d-js-implicit-create'),
+        classFieldRename: FieldRename.fromName(args.option('d-js-class-field-rename')),
+        enumFieldRename: FieldRename.fromName(args.option('d-js-enum-field-rename')),
       );
     case 'built_value':
       return BuiltValueSerializationCodec(collectionCodec: collection);

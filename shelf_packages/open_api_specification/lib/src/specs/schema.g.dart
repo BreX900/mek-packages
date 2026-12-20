@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-// ignore_for_file: cast_nullable_to_non_nullable, avoid_annotating_with_dynamic, unnecessary_null_checks
+// ignore_for_file: cast_nullable_to_non_nullable, avoid_annotating_with_dynamic, unnecessary_null_checks, no_raw_types
 
 part of 'schema.dart';
 

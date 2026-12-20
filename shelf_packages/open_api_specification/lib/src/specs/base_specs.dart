@@ -183,11 +183,12 @@ class OperationOpenApi with PrettyJsonToString {
   Map<String, dynamic> toJson() => _$OperationOpenApiToJson(this);
 
   static Map<int, ResponseOpenApi> _responsesFromJson(Map<dynamic, dynamic> json) {
-    return json.map((code, response) {
-      if (code is String) {
-        code = code == 'default' ? 200 : int.parse(code);
+    return json.map((rawCode, response) {
+      int code;
+      if (rawCode is String) {
+        code = rawCode == 'default' ? 200 : int.parse(rawCode);
       } else {
-        code as int;
+        code = rawCode as int;
       }
       return MapEntry(code, ResponseOpenApi.fromJson(response as Map));
     });

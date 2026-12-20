@@ -22,7 +22,6 @@ linter:
   rules:
     unnecessary_library_directive: false
     parameter_assignments: false
-    avoid_positional_boolean_parameters: false
 
 # analyzer:
 #   exclude:

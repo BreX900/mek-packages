@@ -5,3 +5,4 @@ global_options:
         - cast_nullable_to_non_nullable
         - avoid_annotating_with_dynamic
         - unnecessary_null_checks
+        - no_raw_types

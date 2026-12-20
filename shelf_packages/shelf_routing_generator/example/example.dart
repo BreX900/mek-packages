@@ -11,7 +11,8 @@ class User {
 
   const User({required this.id, required this.name});
 
-  factory User.fromJson(Map<String, dynamic> map) => User(id: map['id'], name: map['name']);
+  factory User.fromJson(Map<String, dynamic> map) =>
+      User(id: map['id'] as int, name: map['name'] as String);
   Map<String, dynamic> toJson() => {'id': id, 'name': name};
 }
 

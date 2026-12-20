@@ -8,6 +8,7 @@ targets:
         options:
           ignore_for_file:
             - cast_nullable_to_non_nullable
+            - no_raw_types
       shelf_open_api_generator:
         enabled: false
       shelf_routing_generator:

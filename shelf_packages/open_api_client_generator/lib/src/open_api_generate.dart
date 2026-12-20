@@ -31,7 +31,7 @@ Future<void> generateApi({
   final timer = DateTime.now();
   lg.finest('StartAt: $timer');
 
-  final works = <Future>[];
+  final works = <Future<void>>[];
   final allPlugins = <Plugin>[
     if (clientCodec is Plugin) clientCodec as Plugin,
     if (serializationCodec is Plugin) serializationCodec as Plugin,

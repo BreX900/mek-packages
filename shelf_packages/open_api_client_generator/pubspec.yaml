@@ -37,7 +37,7 @@ dependencies:
   args: ^2.4.2
 
 dev_dependencies:
-  mek_lints: ^7.0.0
+  mek_lints: ^8.0.0
 
   # EXAMPLE
   build_runner: ^2.4.6

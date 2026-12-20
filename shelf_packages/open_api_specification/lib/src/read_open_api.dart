@@ -107,9 +107,9 @@ Future<Map<dynamic, dynamic>> readRef(
 Map<dynamic, dynamic> _parseContent(String path, String content) {
   final extension = _uri.extension(path);
   if (const {'.yaml', '.yml'}.contains(extension)) {
-    return loadYaml(content);
+    return loadYaml(content) as Map<dynamic, dynamic>;
   } else if (extension == '.json') {
-    return jsonDecode(content);
+    return jsonDecode(content) as Map<String, dynamic>;
   } else {
     throw StateError('Not support file $extension');
   }

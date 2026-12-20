@@ -1,4 +1,7 @@
 
+## 3.6.2
+- build: allow `build: '>=4.0.4 <6.0.0'`
+
 ## 3.6.1
 - fix: do not force required query parameter if it has default value
 

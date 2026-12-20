@@ -1,4 +1,7 @@
 
+## 1.6.3
+- build: require `dart_style: ^3.1.4`
+
 ## 1.6.2
 - fix: removed custom types imports from generated code
 

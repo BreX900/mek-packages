@@ -1,4 +1,7 @@
 
+## 3.1.2
+- build: allow `build: '>=4.0.4 <6.0.0'`
+
 ## 3.1.1
 - feat: added support to `fast_immutable_collection` package
 - feat: allow default values on query parameters

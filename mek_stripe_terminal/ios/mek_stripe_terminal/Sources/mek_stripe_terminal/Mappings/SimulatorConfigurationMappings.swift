@@ -8,21 +8,6 @@
 import Foundation
 import StripeTerminal
 
-extension SimulateReaderUpdateApi {
-    func toHost() -> SimulateReaderUpdate {
-        switch self {
-        case SimulateReaderUpdateApi.available:
-            return SimulateReaderUpdate.available
-        case SimulateReaderUpdateApi.none:
-            return SimulateReaderUpdate.none
-        case SimulateReaderUpdateApi.required:
-            return SimulateReaderUpdate.required
-        case SimulateReaderUpdateApi.random:
-            return SimulateReaderUpdate.random
-        }
-    }
-}
-
 extension SimulatedCardApi {
     func toHost() -> SimulatedCard {
         if let type {

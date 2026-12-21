@@ -17,7 +17,6 @@ extension ConnectionConfigurationApi {
                 delegate: delegate
             )
             .setFailIfInUse(config.failIfInUse)
-            .setAllowCustomerCancel(config.allowCustomerCancel)
             .build()
         case let config as TapToPayConnectionConfigurationApi:
             return try TapToPayConnectionConfigurationBuilder(

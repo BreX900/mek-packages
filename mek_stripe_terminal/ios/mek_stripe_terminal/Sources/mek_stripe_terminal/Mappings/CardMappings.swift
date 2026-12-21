@@ -4,78 +4,88 @@ import StripeTerminal
 extension CardDetails {
     func toApi() -> CardDetailsApi {
         return CardDetailsApi(
-            brand: brand.toApi(),
+            brand: cardBrandToApi(brand),
             country: country,
             expMonth: expMonth.toInt64(),
             expYear: expYear.toInt64(),
-            funding: funding.toApi(),
+            funding: cardFundingToApi(funding),
             last4: last4
         )
     }
 }
 
-extension CardBrand {
-    func toApi() -> CardBrandApi? {
-        switch self {
-        case .amex:
-            return .amex
-        case .dinersClub:
-            return .dinersClub
-        case .discover:
-            return .discover
-        case .JCB:
-            return .jcb
-        case .masterCard:
-            return .masterCard
-        case .unionPay:
-            return .unionPay
-        case .visa:
-            return .visa
-        case .unknown:
-            return nil
-        case .interac:
-            return .interac
-        case .eftposAu:
-            return .eftposAu
-        @unknown default:
-            fatalError("WTF")
-        }
+func cardBrandToApi(_ value: String?) -> CardBrandApi? {
+    switch value {
+    case "amex":
+        return .amex
+    case "diners":
+        return .dinersClub
+    case "discover":
+        return .discover
+    case "jcb":
+        return .jcb
+    case "mastercard":
+        return .masterCard
+    case "unionpay":
+        return .unionPay
+    case "visa":
+        return .visa
+    case "interac":
+        return .interac
+    case "eftpos_au":
+        return .eftposAu
+    default:
+        return nil
     }
 }
 
-extension CardFundingType {
-    func toApi() -> CardFundingTypeApi? {
-        switch self {
-        case .credit:
-            return .credit
-        case .debit:
-            return .debit
-        case .prepaid:
-            return .prepaid
-        case .other:
-            return nil
-        @unknown default:
-            fatalError("WTF")
-        }
+func cardFundingToApi(_ value: String?) -> CardFundingTypeApi? {
+    switch value {
+    case "credit":
+        return .credit
+    case "debit":
+        return .debit
+    case "prepaid":
+        return .prepaid
+    default:
+        return nil
     }
 }
-
 
 extension CardPresentDetails {
     func toApi() -> CardPresentDetailsApi {
         return CardPresentDetailsApi(
-            brand: brand.toApi(),
+            brand: cardBrandToApi(brand),
             country: country,
             expMonth: expMonth.toInt64(),
             expYear: expYear.toInt64(),
-            funding: funding.toApi(),
+            funding: cardFundingToApi(funding),
             last4: last4,
             cardholderName: cardholderName,
             emvAuthData: emvAuthData,
             generatedCard: generatedCard,
             incrementalAuthorizationStatus: incrementalAuthorizationStatus.toApi(),
-            networks: networks?.toApi(),
+            networks: nil,
             receipt: receipt?.toApi()
+        )
+    }
+}
+
+extension PaymentMethodCardPresentDetails {
+    func toApi() -> CardPresentDetailsApi {
+        return CardPresentDetailsApi(
+            brand: cardBrandToApi(brand),
+            country: country,
+            expMonth: expMonth?.toInt64() ?? 0,
+            expYear: expYear?.toInt64() ?? 0,
+            funding: cardFundingToApi(funding),
+            last4: last4,
+            cardholderName: cardholderName,
+            emvAuthData: nil,
+            generatedCard: nil,
+            incrementalAuthorizationStatus: nil,
+            networks: networks?.toApi(),
+            receipt: nil
         )
     }
 }
@@ -90,7 +100,7 @@ extension IncrementalAuthorizationStatus {
         case .supported:
             return .supported
         @unknown default:
-            fatalError()
+            return nil
         }
     }
 }
@@ -98,8 +108,8 @@ extension IncrementalAuthorizationStatus {
 extension SCPNetworks {
     func toApi() -> CardNetworksApi {
         return CardNetworksApi(
-            available: available?.map { CardBrand(rawValue: Int(truncating: $0))!.toApi()! } ?? [],
-            preferred: nil
+            available: available?.compactMap { cardBrandToApi($0) } ?? [],
+            preferred: preferred
         )
     }
 }

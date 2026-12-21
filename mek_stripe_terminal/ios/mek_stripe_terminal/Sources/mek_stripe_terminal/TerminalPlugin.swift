@@ -178,7 +178,6 @@ public class TerminalPlugin: NSObject, FlutterPlugin, TerminalPlatformApi {
     }
     
     func setSimulatorConfiguration(configuration: SimulatorConfigurationApi) throws {
-        Terminal.shared.simulatorConfiguration.availableReaderUpdate = configuration.update.toHost()
         Terminal.shared.simulatorConfiguration.simulatedCard = configuration.simulatedCard.toHost()
         Terminal.shared.simulatorConfiguration.simulatedTipAmount = configuration.simulatedTipAmount?.toNsNumber()
     }
@@ -316,12 +315,11 @@ public class TerminalPlugin: NSObject, FlutterPlugin, TerminalPlatformApi {
     ) {
         handleError(completion) {
             let setupIntent = try self._findSetupIntent(setupIntentId)
-            let config = CollectSetupIntentConfigurationBuilder()
+            let config = CollectSetupIntentConfigurationBuilder(allowRedisplay: allowRedisplay.toHost())
                 .setCustomerCancellation(customerCancellationEnabled ? .enableIfAvailable : .disableIfAvailable)
             
             self._cancelablesCollectSetupIntentPaymentMethod[operationId] = Terminal.shared.processSetupIntent(
                 setupIntent,
-                allowRedisplay: allowRedisplay.toHost(),
                 collectConfig: try config.build(),
                 completion: { setupIntent, error in
                     self._cancelablesCollectSetupIntentPaymentMethod.removeValue(forKey: operationId)
@@ -368,12 +366,12 @@ public class TerminalPlugin: NSObject, FlutterPlugin, TerminalPlatformApi {
     ) {
         handleError(completion) {
             let params = chargeId != nil
-                ? RefundParametersBuilder(
+                ? ProcessRefundParametersBuilder(
                     chargeId: chargeId!,
                     amount: amount.toUInt(),
                     currency: currency
                 )
-                : RefundParametersBuilder(
+                : ProcessRefundParametersBuilder(
                     paymentIntentId: paymentIntentId!,
                     clientSecret: paymentIntentClientSecret!,
                     amount: amount.toUInt(),
@@ -381,7 +379,7 @@ public class TerminalPlugin: NSObject, FlutterPlugin, TerminalPlatformApi {
                 )
             params.setMetadata(metadata)
             reverseTransfer.apply(params.setReverseTransfer)
-            params.setMetadata(metadata)
+            refundApplicationFee.apply(params.setRefundApplicationFee)
             
             let config = CollectRefundConfigurationBuilder()
                 .setCustomerCancellation(customerCancellationEnabled ? .enableIfAvailable : .disableIfAvailable)

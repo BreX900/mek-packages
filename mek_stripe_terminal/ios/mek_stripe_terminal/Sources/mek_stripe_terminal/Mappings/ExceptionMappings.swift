@@ -110,7 +110,7 @@ extension NSError {
             return .invalidParameter
         case .collectInputsUnsupported:
             return .collectInputsUnsupported
-        case .canceled:
+        case .canceled, .canceledByReader:
             return .canceled
         case .locationServicesDisabled:
             return .locationServicesDisabled
@@ -318,8 +318,12 @@ extension NSError {
             return .collectInputsApplicationError
         case .tapToPayInternalNetworkError:
             return .internalNetworkError
-        @unknown default:
-            fatalError()
+        case .unexpectedOperationError:
+            return .unexpectedOperation
+        case .simulatedOfflineModeNotAvailableInLivemode:
+            return .simulatedOfflineModeNotAvailableInLivemode
+        default:
+            return nil
         }
     }
 }

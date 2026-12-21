@@ -119,27 +119,7 @@ class ReaderDelegatePlugin: NSObject, ReaderDelegate, MobileReaderDelegate, Inte
     }
     
     // TapToPayReaderDelegate methods
-    
-    func tapToPayReader(_ reader: Reader, didStartInstallingUpdate update: ReaderSoftwareUpdate, cancelable: Cancelable?) {
-        self.reader(reader, didStartInstallingUpdate: update, cancelable: cancelable)
-    }
-    
-    func tapToPayReader(_ reader: Reader, didReportReaderSoftwareUpdateProgress progress: Float) {
-        self.reader(reader, didReportReaderSoftwareUpdateProgress: progress)
-    }
-    
-    func tapToPayReader(_ reader: Reader, didFinishInstallingUpdate update: ReaderSoftwareUpdate?, error: (any Error)?) {
-        self.reader(reader, didFinishInstallingUpdate: update, error: error)
-    }
-    
-    func tapToPayReader(_ reader: Reader, didRequestReaderInput inputOptions: ReaderInputOptions = []) {
-        self.reader(reader, didRequestReaderInput: inputOptions)
-    }
-    
-    func tapToPayReader(_ reader: Reader, didRequestReaderDisplayMessage displayMessage: ReaderDisplayMessage) {
-        self.reader(reader, didRequestReaderDisplayMessage: displayMessage)
-    }
-    
+
     func tapToPayReaderDidAcceptTermsOfService(_ reader: Reader) {
         DispatchQueue.main.async {
             self._handlers.readerAcceptTermsOfService(completion: logUnexpectedResultError)

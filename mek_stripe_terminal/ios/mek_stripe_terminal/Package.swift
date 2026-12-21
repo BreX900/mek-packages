@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "mek_stripe_terminal",
     platforms: [
-        .iOS("15.0")
+        .iOS("16.0")
     ],
     products: [
         .library(name: "mek-stripe-terminal", targets: ["mek_stripe_terminal"])
@@ -16,7 +16,7 @@ let package = Package(
 
         .package(
             url: "https://github.com/stripe/stripe-terminal-ios.git",
-            from: "5.6.0"
+            from: "6.2.0"
         )
     ],
     targets: [
